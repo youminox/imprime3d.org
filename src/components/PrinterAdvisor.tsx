@@ -23,8 +23,8 @@ const ADVISOR_PROFILES = [
         href: "/guias/mejores-impresoras-3d-para-principiantes-en-casa/",
       },
       {
-        title: "¿Cómo Elegir Tu Primera Impresora 3D? Consejos Expertos",
-        href: "/principios-basicos/como-elegir-tu-primera-impresora-3d/",
+        title: "Cómo Elegir tu Primera Impresora 3D: Guía de Compra",
+        href: "/principios-basicos/guia-de-compra-para-principiantes-en-impresion-3d/",
       },
       {
         title: "Reseña: Impresora 3D Anycubic Kobra 2 Neo",
@@ -111,8 +111,8 @@ const ADVISOR_PROFILES = [
         href: "/disenos/que-cosas-utiles-puedes-imprimir-en-casa-con-tu-impresora-3d/",
       },
       {
-        title: "Las Mejores Impresoras 3D de Resina para Emprender Desde Casa",
-        href: "/guias/impresoras-3d-de-resina-para-emprender-desde-casa-mas-duraderas-a-largo-plazo/",
+        title: "Mejores Impresoras 3D de Resina para Emprender desde Casa",
+        href: "/guias/impresoras-3d-de-resina-para-emprender-desde-casa-con-mejor-relacion-calidad-precio/",
       },
     ],
   },
@@ -173,7 +173,7 @@ const DIAGNOSTIC_ISSUES = [
     },
     extraGuide: {
       title: "Cómo Ajustar la Altura Inicial del Nozzle de Forma Precisa",
-      href: "/tutoriales-2/como-ajustar-la-altura-inicial-del-nozzle-de-forma-precisa/",
+      href: "/tutoriales/como-ajustar-la-altura-inicial-del-nozzle-de-forma-precisa/",
     },
   },
   {
@@ -187,8 +187,8 @@ const DIAGNOSTIC_ISSUES = [
       "Seca la bobina de filamento si escuchas pequeños chasquidos al extruir.",
     ],
     mainGuide: {
-      title: "Cómo Configurar la Retracción para Evitar Hilos al Imprimir",
-      href: "/trucos/como-configurar-la-retraccion-para-evitar-hilos-cuando-se-imprime-con-abs/",
+      title: "Cómo Reducir el Stringing y Ajustar la Retracción en 3D",
+      href: "/trucos/como-reducir-el-stringing-en-tus-modelos-impresos/",
     },
     extraGuide: {
       title: "Cómo Proteger Tus Impresiones y Filamentos de la Humedad",
@@ -210,8 +210,8 @@ const DIAGNOSTIC_ISSUES = [
       href: "/problemas-y-soluciones/impresion-3d-con-capas-desplazadas-como-corregir/",
     },
     extraGuide: {
-      title: "Guía Definitiva para Calibrar los Ejes de Tu Impresora 3D",
-      href: "/tutoriales-2/guia-para-calibrar-los-ejes-de-tu-impresora-3d/",
+      title: "Cómo Calibrar los Ejes de Tu Impresora 3D",
+      href: "/tutoriales/guia-para-calibrar-los-ejes-de-tu-impresora-3d/",
     },
   },
 ];

@@ -111,8 +111,8 @@ function Particles() {
 }
 
 export default function Hero({
-  totalPosts = 505,
-  totalCategories = 11,
+  totalPosts = 150,
+  totalCategories = 10,
 }: {
   totalPosts?: number;
   totalCategories?: number;
@@ -213,7 +213,7 @@ export default function Hero({
           </p>
 
           <div className="mt-6 max-w-xl">
-            <HeroSearch />
+            <HeroSearch totalPosts={totalPosts} />
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -297,7 +297,7 @@ export default function Hero({
             {/* Sello circular giratorio SVG */}
             <div
               className="price-badge right-0 top-0 sm:right-2 sm:top-1"
-              aria-label="505 guías técnicas de impresión 3D FDM y Resina"
+              aria-label={`${totalPosts} guías técnicas de impresión 3D FDM y Resina`}
             >
               <svg viewBox="0 0 124 124" aria-hidden>
                 <defs>

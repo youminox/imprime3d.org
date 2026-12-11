@@ -35,7 +35,7 @@ import {
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${SITE_NAME} — Mejores Impresoras 3D, Guías de Compra, Calibración y Solución de Fallos`,
+    absolute: "Imprime3D.org — Guías de Impresoras 3D, Filamentos, Slicer y Fallos",
   },
   description: SITE_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/` },
@@ -96,7 +96,6 @@ const CATEGORY_ICONS: Record<string, string> = {
   "problemas-y-soluciones": "🛠️",
   disenos: "💡",
   trucos: "⚡",
-  "tutoriales-2": "📐",
   aplicacion: "🏗️",
   consejos: "🎯",
   "principios-basicos": "🧊",
@@ -110,6 +109,13 @@ export default function HomePage() {
   const troubleshootingGuides = getTroubleshootingGuides(6);
   const topSeoPosts = getTopSeoPosts(9);
   const categories = getAllCategories();
+  const guiasCount = getPostsByCategory("guias").length;
+  const mantenimientoCount = getPostsByCategory("mantenimiento").length;
+  const problemasCount = getPostsByCategory("problemas-y-soluciones").length;
+  const disenosCount = getPostsByCategory("disenos").length;
+  const tutorialesCount = getPostsByCategory("tutoriales").length;
+  const trucosCount = getPostsByCategory("trucos").length;
+  const aplicacionCount = getPostsByCategory("aplicacion").length;
   const homeAmazon = getContextualAmazonProducts(
     "home-imprime3d",
     "guias",
@@ -125,11 +131,10 @@ export default function HomePage() {
     ...getPostsByCategory("problemas-y-soluciones").slice(0, 8),
     ...getPostsByCategory("disenos").slice(0, 8),
     ...getPostsByCategory("trucos").slice(0, 6),
-    ...getPostsByCategory("tutoriales-2").slice(0, 6),
-    ...getPostsByCategory("principios-basicos").slice(0, 5),
-    ...getPostsByCategory("aplicacion").slice(0, 5),
-    ...getPostsByCategory("tutoriales").slice(0, 5),
-    ...getPostsByCategory("consejos").slice(0, 5),
+    ...getPostsByCategory("principios-basicos").slice(0, 6),
+    ...getPostsByCategory("aplicacion").slice(0, 6),
+    ...getPostsByCategory("tutoriales").slice(0, 8),
+    ...getPostsByCategory("consejos").slice(0, 6),
   ].filter(
     (post, index, self) => self.findIndex((p) => p.id === post.id) === index
   );
@@ -165,7 +170,7 @@ export default function HomePage() {
       img: "/images/pasos-para-instalar-un-sensor-de-autonivelado-al-imprimir-piezas-funcionales.jpg",
       role: "Malla de compensación Z-Offset automática",
       d: "Los sensores ópticos y mecánicos palpan la superficie en 25 o 49 puntos antes de imprimir para compensar cualquier microcurvatura del aluminio.",
-      href: "/tutoriales-2/pasos-para-instalar-un-sensor-de-autonivelado-en-impresoras-3d-con-doble-extrusor/",
+      href: "/tutoriales/pasos-para-instalar-un-sensor-de-autonivelado-en-impresoras-fdm-para-principiantes/",
     },
     {
       k: "resina-vs-fdm",
@@ -181,7 +186,7 @@ export default function HomePage() {
       img: "/images/Tutorial-para-configurar-el-slicer-y-obtener-mejores-resultados.jpg",
       role: "Altura de capa, relleno Gyroid y retracción",
       d: "El software Slicer traduce tu diseño STL a código G-Code controlando aceleraciones, enfriamiento por puente, costuras ocultas y soportes árbol fáciles de retirar.",
-      href: "/tutoriales-2/tutorial-para-configurar-el-slicer-y-obtener-mejores-resultados/",
+      href: "/tutoriales/tutorial-para-configurar-el-slicer-y-obtener-mejores-resultados/",
     },
     {
       k: "capas-correas",
@@ -195,7 +200,7 @@ export default function HomePage() {
       k: "disenos-negocio",
       name: "Diseños, Cosplay y Negocio 3D",
       img: "/images/Modelos-para-imprimir-y-vender-en-linea-que-tienen-demanda.jpg",
-      role: "42 guías de proyectos rentables y moldes",
+      role: `${disenosCount} guías de proyectos rentables y moldes`,
       d: "Desde cascos de cosplay, bisutería y maquetas arquitectónicas hasta gadgets de oficina y moldes personalizados de alta rotación en tiendas online.",
       href: "/disenos/modelos-para-imprimir-y-vender-en-linea-que-tienen-demanda/",
     },
@@ -211,7 +216,7 @@ export default function HomePage() {
       note: "Manuales técnicos, comparativas y diagnóstico",
     },
     {
-      v: 167,
+      v: guiasCount,
       dec: 0,
       u: "comparativas",
       l: "Guías de Compra 3D",
@@ -219,7 +224,7 @@ export default function HomePage() {
       note: "Impresoras FDM y Resina por proyecto",
     },
     {
-      v: 84,
+      v: mantenimientoCount,
       dec: 0,
       u: "manuales",
       l: "Mantenimiento Técnico",
@@ -227,7 +232,7 @@ export default function HomePage() {
       note: "Limpieza de extrusor, boquillas, ejes y correas",
     },
     {
-      v: 56,
+      v: problemasCount,
       dec: 0,
       u: "soluciones",
       l: "Diagnóstico de Fallos",
@@ -235,7 +240,7 @@ export default function HomePage() {
       note: "Atascos, subextrusión, warping y motores",
     },
     {
-      v: 70,
+      v: tutorialesCount + trucosCount,
       dec: 0,
       u: "tutoriales",
       l: "Slicer, Cura y Trucos",
@@ -243,7 +248,7 @@ export default function HomePage() {
       note: "Calibración de altura de capa, flujo y sensores",
     },
     {
-      v: 62,
+      v: disenosCount + aplicacionCount,
       dec: 0,
       u: "proyectos",
       l: "Diseños y Aplicaciones",
@@ -297,7 +302,7 @@ export default function HomePage() {
       img: "/images/Tutorial-para-configurar-el-slicer-y-obtener-mejores-resultados.jpg",
       t: "Dominando el Slicer (Cura)",
       d: "Altura de capa, velocidad, retracción anti-hilos y soportes árbol para acabados de fábrica.",
-      href: "/tutoriales-2/tutorial-para-configurar-el-slicer-y-obtener-mejores-resultados/",
+      href: "/tutoriales/tutorial-para-configurar-el-slicer-y-obtener-mejores-resultados/",
       alt: "Tutorial para configurar el slicer en impresión 3D",
       tag: "Software Slicer",
     },
@@ -354,12 +359,12 @@ export default function HomePage() {
   ];
 
   const bentoOrder = [
+    "tutoriales",
     "guias",
     "mantenimiento",
     "problemas-y-soluciones",
+    "principios-basicos",
     "disenos",
-    "trucos",
-    "tutoriales-2",
   ];
   const bentoCats = bentoOrder
     .map((slug) => categories.find((c) => c.slug === slug))
@@ -461,27 +466,27 @@ export default function HomePage() {
                 <ul className="mt-2 space-y-1.5 text-[0.95rem] text-slate-900">
                   <li className="relative pl-4">
                     <span className="absolute left-0 top-0 font-bold text-[#0284c7]">•</span>
-                    167 comparativas de impresoras 3D FDM y Resina MSLA por tipo de proyecto
-                    (cosplay, bisutería, maquetas, moldes y piezas funcionales).
+                    {guiasCount} comparativas verificadas de impresoras 3D FDM y Resina MSLA por
+                    proyecto (cosplay, maquetas, moldes, figuras y piezas funcionales).
                   </li>
                   <li className="relative pl-4">
                     <span className="absolute left-0 top-0 font-bold text-[#0284c7]">•</span>
-                    140 manuales de mantenimiento preventivo, desatasco de boquillas, lubricación de
-                    ejes y solución a fallos térmicos.
+                    {mantenimientoCount + problemasCount} manuales de mantenimiento preventivo,
+                    desatasco de boquillas, lubricación de ejes y solución a fallos térmicos.
                   </li>
                   <li className="relative pl-4">
                     <span className="absolute left-0 top-0 font-bold text-[#0284c7]">•</span>
-                    Asesor Técnico IA en tiempo real entrenado con nuestras 505 guías para
-                    diagnosticar tu impresora al instante.
+                    Asesor Técnico IA en tiempo real entrenado con nuestras {allPosts.length} guías
+                    verificadas para diagnosticar tu impresora al instante.
                   </li>
                 </ul>
               </div>
               <div className="mt-7 flex flex-wrap gap-3" data-reveal>
                 <Link href="/guias/" className="btn btn-ghost" data-magnetic>
-                  Explorar 167 Guías de Compra 3D
+                  Explorar {guiasCount} Guías de Compra 3D
                 </Link>
                 <Link href="/problemas-y-soluciones/" className="btn btn-ghost" data-magnetic>
-                  Ver 56 Soluciones a Fallos Técnicos
+                  Ver {problemasCount} Soluciones a Fallos Técnicos
                 </Link>
               </div>
             </div>
@@ -769,7 +774,7 @@ export default function HomePage() {
                 "2. Ajustes Óptimos en Cura",
                 "Altura de capa, relleno Gyroid, retracción y soportes árbol",
                 "/images/Tutorial-para-configurar-el-slicer-y-obtener-mejores-resultados.jpg",
-                "/tutoriales-2/tutorial-para-configurar-el-slicer-y-obtener-mejores-resultados/",
+                "/tutoriales/tutorial-para-configurar-el-slicer-y-obtener-mejores-resultados/",
               ],
               [
                 "3. Mantenimiento Post-Impresión",

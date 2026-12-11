@@ -712,7 +712,7 @@ export function getContextualAmazonProducts(
     text.includes("altura-de-capa") ||
     text.includes("cura") ||
     text.includes("slicer") ||
-    category === "tutoriales-2" ||
+    category === "tutoriales" ||
     category === "trucos"
   ) {
     return {

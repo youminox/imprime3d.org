@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -36,9 +37,13 @@ export async function generateMetadata({
     return { title: `Categoría no encontrada | ${SITE_NAME}` };
   }
 
+  const pageTitle = cat.name.toLowerCase().includes("3d")
+    ? `${cat.name} — Guías Técnicas`
+    : `${cat.name} en Impresión 3D`;
+
   const canonicalUrl = `${SITE_URL}/${cat.slug}/`;
   return {
-    title: `${cat.name} — Guías y Manuales de Impresión 3D`,
+    title: pageTitle,
     description: cat.description,
     alternates: { canonical: canonicalUrl },
     openGraph: {
@@ -155,11 +160,13 @@ export default async function CategoryPage({ params }: { params: Params }) {
                 className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:shadow-lg hover:border-primary/40 hover:-translate-y-0.5"
               >
                 <div className="aspect-[16/9] overflow-hidden bg-slate-100 relative">
-                  <img
+                  <Image
                     src={getImageUrl(post.featuredImageUrl)}
                     alt={post.title}
+                    width={640}
+                    height={360}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
                   />
                   <span className="absolute top-3 left-3 rounded-full bg-slate-900/90 px-3 py-1 text-[10px] font-bold text-sky-300">
                     {post.categoryName}

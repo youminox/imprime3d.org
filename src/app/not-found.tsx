@@ -2,8 +2,10 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSearch from "@/components/HeroSearch";
+import { getAllPosts } from "@/lib/data";
 
 export default function NotFound() {
+  const totalPosts = getAllPosts().length;
   return (
     <>
       <Header />
@@ -17,11 +19,11 @@ export default function NotFound() {
           </h1>
           <p className="mt-3 text-slate-300 text-sm sm:text-base">
             Utiliza nuestro buscador instantáneo para encontrar cualquiera de
-            nuestras 505 guías sobre impresoras 3D, filamentos, resinas y
+            nuestras {totalPosts} guías verificadas sobre impresoras 3D, filamentos, resinas y
             solución de fallos:
           </p>
           <div className="mt-8">
-            <HeroSearch />
+            <HeroSearch totalPosts={totalPosts} />
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link

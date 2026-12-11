@@ -2,14 +2,15 @@ import postsData from "../../data/posts.json";
 import pagesData from "../../data/pages.json";
 import categoriesData from "../../data/categories.json";
 
-export const SITE_NAME = "Imprime en 3D";
+export const SITE_NAME = "Imprime3D";
+export const SITE_ALT_NAME = "Imprime en 3D";
 export const SITE_URL = "https://imprime3d.org";
 /**
  * Fecha estable de la última revisión editorial del contenido (sitemaps).
  * Actualizar SOLO cuando el contenido cambie de verdad; un lastmod que cambia
  * en cada build hace que Google ignore la señal.
  */
-export const CONTENT_LAST_REVIEWED = "2026-11-04";
+export const CONTENT_LAST_REVIEWED = "2026-12-11";
 export const SITE_DESCRIPTION =
   "Portal especializado en impresión 3D: comparativas de impresoras 3D de filamento (FDM) y resina (MSLA), mantenimiento, solución de problemas técnicos, calibración de slicer y proyectos rentables.";
 export const ADSENSE_CLIENT = "ca-pub-1070738569472471";
@@ -28,6 +29,7 @@ export interface InlineRelatedLink {
 export interface Post {
   id: number;
   title: string;
+  seoTitle?: string;
   slug: string;
   category: string;
   categoryName: string;
@@ -98,9 +100,9 @@ export function getTopSeoPosts(limit = 12): Post[] {
 }
 
 const PRIORITY_BUYING_AND_REVIEW_SLUGS = [
+  "guia-de-compra-para-principiantes-en-impresion-3d",
   "mejores-impresoras-3d-para-principiantes-en-casa",
   "impresora-3d-de-resina-vs-filamento-cual-es-mejor-para-ti",
-  "como-elegir-tu-primera-impresora-3d",
   "mejores-marcas-de-impresoras-3d",
   "descubre-la-impresora-3d-creality-k1c-2024-innovacion-y-precision-en-impresion-3d",
   "elegoo-mars-4-msla-la-impresora-en-3d-ideal-para-impresiones-de-alta-precision",
@@ -141,7 +143,7 @@ const PRIORITY_TROUBLESHOOTING_SLUGS = [
   "el-filamento-no-se-adhiere-a-la-cama-soluciones-efectivas",
   "como-nivelar-correctamente-la-cama-de-impresion-paso-a-paso",
   "impresion-3d-con-capas-desplazadas-como-corregir",
-  "como-configurar-la-retraccion-para-evitar-hilos-cuando-se-imprime-con-abs",
+  "como-reducir-el-stringing-en-tus-modelos-impresos",
   "como-limpiar-correctamente-la-boquilla-de-tu-impresora-3d",
   "problemas-con-el-extrusor-que-no-empuja-el-filamento",
   "mi-impresora-3d-no-calienta-correctamente-causas-comunes",

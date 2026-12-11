@@ -44,7 +44,7 @@ const INITIAL_QUICK_OPTIONS = [
 ];
 
 const DEFAULT_WELCOME =
-  "¡Hola! 👋 Soy tu Asesor Técnico IA de Imprime3D.org. Pregúntame qué impresora 3D FDM o de resina comprar, cómo evitar el warping, cómo desatascar el extrusor, qué temperaturas usar para PLA/PETG/ABS/TPU o cualquier duda sobre nuestras 505 guías.";
+  "¡Hola! 👋 Soy tu Asesor Técnico IA de Imprime3D.org. Pregúntame qué impresora 3D FDM o de resina comprar, cómo evitar el warping, cómo desatascar el extrusor, qué temperaturas usar para PLA/PETG/ABS/TPU o cualquier duda sobre nuestras 150 guías técnicas verificadas.";
 
 export default function Imprime3dChatWidget() {
   const [isOpen, setIsOpen] = useState(false);

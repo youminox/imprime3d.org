@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import consolidatedRedirects from "./data/redirects-consolidated.json";
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
@@ -65,7 +66,28 @@ const nextConfig: NextConfig = {
         destination: "/consejos/consejos-para-mejorar-la-adherencia-en-la-cama-de-impresion/",
         permanent: true,
       },
+      // Legacy WordPress Images -> Local /images/ (recovers Google Images 100%)
+      {
+        source: "/wp-content/uploads/:year/:month/:file",
+        destination: "/images/:file",
+        permanent: true,
+      },
+      {
+        source: "/wp-content/uploads/:file",
+        destination: "/images/:file",
+        permanent: true,
+      },
       // Legacy WordPress Sitemaps -> Next.js Sitemap
+      {
+        source: "/wp-sitemap.xml",
+        destination: "/sitemap.xml",
+        permanent: true,
+      },
+      {
+        source: "/wp-sitemap.xml/",
+        destination: "/sitemap.xml",
+        permanent: true,
+      },
       {
         source: "/wp-sitemap/:path*",
         destination: "/sitemap.xml",
@@ -94,6 +116,27 @@ const nextConfig: NextConfig = {
       {
         source: "/category-sitemap.xml",
         destination: "/sitemap.xml",
+        permanent: true,
+      },
+      // Retired duplicate WordPress category 'tutoriales-2' -> '/tutoriales/'
+      {
+        source: "/tutoriales-2/",
+        destination: "/tutoriales/",
+        permanent: true,
+      },
+      {
+        source: "/tutoriales-2",
+        destination: "/tutoriales/",
+        permanent: true,
+      },
+      {
+        source: "/category/tutoriales-2/",
+        destination: "/tutoriales/",
+        permanent: true,
+      },
+      {
+        source: "/category/tutoriales-2",
+        destination: "/tutoriales/",
         permanent: true,
       },
       // WordPress category pagination & category URL compatibility
@@ -231,6 +274,8 @@ const nextConfig: NextConfig = {
         destination: "/guias/",
         permanent: true,
       },
+      // Consolidated programmatic & de-cannibalized articles (365 1-hop 301s)
+      ...consolidatedRedirects,
     ];
   },
 };

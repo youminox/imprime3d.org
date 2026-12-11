@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,6 +12,7 @@ import {
   getAllPosts,
   getPostBySlug,
   getCategoryBySlug,
+  getPostsByCategory,
   getRelatedPosts,
   getContextualRelatedPosts,
   getFeaturedBuyingGuides,
@@ -45,17 +47,18 @@ export async function generateMetadata({
   }
 
   const description = post.excerpt || generateExcerpt(post.content, 158);
+  const seoTitle = post.seoTitle || post.title;
   const absoluteImageUrl = `${SITE_URL}${getImageUrl(post.featuredImageUrl)}`;
   const canonicalUrl = `${SITE_URL}/${post.category}/${post.slug}/`;
 
   return {
-    title: post.title,
+    title: seoTitle,
     description,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${post.title} | ${SITE_NAME}`,
+      title: `${seoTitle} | ${SITE_NAME}`,
       description,
       url: canonicalUrl,
       type: "article",
@@ -73,7 +76,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title: seoTitle,
       description,
       images: [absoluteImageUrl],
     },
@@ -165,6 +168,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
   }
 
   const category = getCategoryBySlug(post.category);
+  const guiasCount = getPostsByCategory("guias").length;
   const relatedPosts = getRelatedPosts(post, 4);
   const contextualPosts = getContextualRelatedPosts(post, 3);
   const buyingGuides = getFeaturedBuyingGuides(5).filter(
@@ -200,17 +204,31 @@ export default async function ArticlePage({ params }: { params: Params }) {
 
   const absoluteImageUrl = `${SITE_URL}${getImageUrl(post.featuredImageUrl)}`;
   const canonicalUrl = `${SITE_URL}/${post.category}/${post.slug}/`;
-  const freshIsoDate = new Date().toISOString().split("T")[0];
+  const publishedDate = (post.date || "2024-06-01").split(" ")[0];
+  const modifiedDate = (post.modified || post.date || publishedDate).split(" ")[0];
+  const formattedModifiedDate = new Date(`${modifiedDate}T12:00:00Z`).toLocaleDateString(
+    "es-ES",
+    { day: "numeric", month: "short", year: "numeric" }
+  );
 
+  const isPrinterReview = post.category === "resenas";
   const blogPostingSchema = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": isPrinterReview ? "TechArticle" : "BlogPosting",
     headline: post.title,
     description: post.excerpt || generateExcerpt(post.content, 160),
     image: absoluteImageUrl,
-    datePublished: post.date.split(" ")[0] || freshIsoDate,
-    dateModified: freshIsoDate,
+    datePublished: publishedDate,
+    dateModified: modifiedDate,
     inLanguage: "es",
+    ...(isPrinterReview
+      ? {
+          about: {
+            "@type": "Thing",
+            name: post.title.split(":")[0].trim(),
+          },
+        }
+      : {}),
     author: {
       "@type": "Person",
       name: "Charlie Lingán",
@@ -220,6 +238,10 @@ export default async function ArticlePage({ params }: { params: Params }) {
       "@type": "Organization",
       name: SITE_NAME,
       url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/images/imprime3d-og-portada.webp`,
+      },
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -303,6 +325,13 @@ export default async function ArticlePage({ params }: { params: Params }) {
                   ⏱️ {post.readTime} de lectura
                 </span>
                 <span className="text-sm text-slate-300">·</span>
+                <time
+                  dateTime={modifiedDate}
+                  className="text-xs sm:text-sm font-medium text-slate-500"
+                >
+                  Actualizado: {formattedModifiedDate}
+                </time>
+                <span className="text-sm text-slate-300">·</span>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
                   ✓ Guía Técnica Verificada
                 </span>
@@ -313,19 +342,20 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 {post.title}
               </h1>
 
-              {/* Featured Image — Dinamica.pe rounded-2xl shadow-md */}
+              {/* Featured Image — Optimized via next/image with priority for LCP */}
               {post.featuredImageUrl && (
                 <div className="mt-8 overflow-hidden rounded-2xl border border-slate-100 shadow-md">
-                  <img
+                  <Image
                     src={getImageUrl(post.featuredImageUrl)}
                     alt={post.title}
+                    width={1200}
+                    height={675}
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 768px"
                     className="w-full max-h-[430px] object-cover"
                   />
                 </div>
               )}
-
-              {/* Above-the-fold AdSense Banner */}
-              <AdBanner className="my-8" />
 
               {/* Automatic Table of Contents (TOC) & AI Overview Summary */}
               {toc.length >= 2 && (
@@ -451,7 +481,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                       href="/guias/"
                       className="text-xs font-bold text-primary hover:underline"
                     >
-                      Ver las 167 guías →
+                      Ver las {guiasCount} guías →
                     </Link>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -461,11 +491,12 @@ export default async function ArticlePage({ params }: { params: Params }) {
                         href={getPostUrl(guide)}
                         className="group flex gap-3.5 rounded-xl border border-slate-200 bg-white p-3.5 transition hover:border-primary hover:shadow-md"
                       >
-                        <img
+                        <Image
                           src={getImageUrl(guide.featuredImageUrl)}
                           alt={guide.title}
+                          width={160}
+                          height={128}
                           className="h-16 w-20 shrink-0 rounded-lg object-cover bg-slate-100"
-                          loading="lazy"
                         />
                         <div className="min-w-0">
                           <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-primary transition-colors line-clamp-2">
@@ -503,7 +534,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 </h3>
                 <p className="mt-2 text-slate-300 max-w-xl mx-auto text-sm sm:text-base">
                   Utiliza nuestro centro de diagnóstico interactivo o explora
-                  nuestras 167 comparativas de equipos FDM y de resina UV.
+                  nuestras {guiasCount} comparativas de equipos FDM y de resina UV.
                 </p>
                 <div className="mt-6 flex flex-col sm:flex-row justify-center gap-4">
                   <Link
@@ -564,11 +595,13 @@ export default async function ArticlePage({ params }: { params: Params }) {
                         className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:shadow-lg hover:border-primary/40"
                       >
                         <div className="aspect-[16/9] overflow-hidden bg-slate-100">
-                          <img
+                          <Image
                             src={getImageUrl(rp.featuredImageUrl)}
                             alt={rp.title}
+                            width={640}
+                            height={360}
+                            sizes="(max-width: 640px) 100vw, 384px"
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            loading="lazy"
                           />
                         </div>
                         <div className="p-5 flex-1 flex flex-col justify-between">
@@ -615,11 +648,12 @@ export default async function ArticlePage({ params }: { params: Params }) {
                           href={getPostUrl(p)}
                           className="group flex gap-3 rounded-xl p-2 transition hover:bg-white"
                         >
-                          <img
+                          <Image
                             src={getImageUrl(p.featuredImageUrl)}
                             alt={p.title}
+                            width={160}
+                            height={128}
                             className="h-16 w-20 flex-shrink-0 rounded-lg object-cover bg-slate-200"
-                            loading="lazy"
                           />
                           <div className="min-w-0 flex-1">
                             <h4 className="text-xs font-bold text-slate-900 group-hover:text-primary transition line-clamp-2 leading-snug">

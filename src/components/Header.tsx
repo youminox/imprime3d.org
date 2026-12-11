@@ -13,7 +13,6 @@ const MAIN_NAV = [
 
 const MORE_CATEGORIES = [
   { label: "Tutoriales Paso a Paso", href: "/tutoriales/" },
-  { label: "Calibración y Slicer", href: "/tutoriales-2/" },
   { label: "Trucos de Impresión", href: "/trucos/" },
   { label: "Consejos de Optimización", href: "/consejos/" },
   { label: "Principios Básicos", href: "/principios-basicos/" },

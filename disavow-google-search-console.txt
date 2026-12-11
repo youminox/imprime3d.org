@@ -95,3 +95,4 @@ domain:seozaro.shop
 domain:37486170.xyz
 domain:boldranklab.shop
 domain:37486140.xyz
+domain:linktexa.shop

@@ -25,15 +25,12 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Impresoras 3D, Guías de Compra, Calibración y Solución de Fallos`,
+    default: "Imprime3D.org — Guías de Impresoras 3D, Filamentos, Slicer y Fallos",
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  alternates: {
-    canonical: `${SITE_URL}/`,
-  },
   openGraph: {
-    title: `${SITE_NAME} — Guías de Impresoras 3D, Mantenimiento y Diseños`,
+    title: "Imprime3D.org — Guías de Impresoras 3D, Filamentos, Slicer y Fallos",
     description: SITE_DESCRIPTION,
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
@@ -41,18 +38,18 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: `${SITE_URL}/images/Que-es-y-como-funciona-una-impresora-3D-1.jpg`,
-        width: 1200,
-        height: 630,
-        alt: SITE_NAME,
+        url: `${SITE_URL}/images/imprime3d-og-portada.webp`,
+        width: 1536,
+        height: 1024,
+        alt: "Imprime3D.org — Portal Técnico de Impresión 3D FDM y Resina MSLA",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Impresoras 3D y Fabricación Aditiva`,
+    title: "Imprime3D.org — Impresoras 3D, Filamentos y Solución de Fallos",
     description: SITE_DESCRIPTION,
-    images: [`${SITE_URL}/images/Que-es-y-como-funciona-una-impresora-3D-1.jpg`],
+    images: [`${SITE_URL}/images/imprime3d-og-portada.webp`],
   },
   robots: {
     index: true,
@@ -80,6 +77,7 @@ export default function RootLayout({
         "@id": `${SITE_URL}/#website`,
         url: `${SITE_URL}/`,
         name: SITE_NAME,
+        alternateName: ["Imprime3D.org", "Imprime en 3D", "Imprime3D"],
         description: SITE_DESCRIPTION,
         inLanguage: "es",
         publisher: {
@@ -90,7 +88,9 @@ export default function RootLayout({
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
+        alternateName: ["Imprime3D.org", "Imprime en 3D"],
         url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/images/imprime3d-og-portada.webp`,
         founder: {
           "@type": "Person",
           name: "Charlie Lingán",
