@@ -26,10 +26,10 @@ export default function Footer() {
             </p>
             <div className="pt-1">
               <Link
-                href="/hola-hablamos/"
+                href="/carlos-eden-lingan-borja/"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-sky-300"
               >
-                Dirección editorial: Charlie Lingán →
+                Titular y Dirección Editorial →
               </Link>
             </div>
           </div>
@@ -153,7 +153,17 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 border-t border-slate-800/80 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div className="space-y-1 text-center sm:text-left">
+          <div className="space-y-1.5 text-center sm:text-left">
+            <p className="text-slate-300">
+              Esta web es Propiedad de{" "}
+              <Link
+                href="/carlos-eden-lingan-borja/"
+                className="font-semibold text-sky-400 underline underline-offset-2 hover:text-sky-300 transition-colors"
+              >
+                CARLOS EDEN LINGAN BORJA
+              </Link>
+              .
+            </p>
             <p>
               © {SITE_NAME} (imprime3d.org). Todos los derechos reservados. Guías
               técnicas y comparativas verificadas.
@@ -167,10 +177,6 @@ export default function Footer() {
           <div className="flex items-center gap-4">
             <Link href="/sitemap.xml" className="hover:text-slate-300">
               Mapa del Sitio (XML)
-            </Link>
-            <span>·</span>
-            <Link href="/hola-hablamos/" className="hover:text-slate-300">
-              Charlie Lingán
             </Link>
           </div>
         </div>

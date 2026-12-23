@@ -93,8 +93,9 @@ export default function RootLayout({
         logo: `${SITE_URL}/images/imprime3d-og-portada.webp`,
         founder: {
           "@type": "Person",
-          name: "Charlie Lingán",
-          url: `${SITE_URL}/hola-hablamos/`,
+          name: "Carlos Eden Lingan Borja",
+          alternateName: "Charlie Lingan",
+          url: `${SITE_URL}/carlos-eden-lingan-borja/`,
         },
       },
     ],
