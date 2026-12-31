@@ -8,6 +8,10 @@ import {
   type FormEvent,
 } from "react";
 import { CHAT_ENDPOINT, OPEN_CHAT_EVENT } from "@/lib/chat-constants";
+import {
+  type AmazonStoreRegion,
+  detectUserAmazonRegion,
+} from "@/lib/amazon";
 
 const STORAGE_VISITOR_KEY = "i3d_chat_visitor_v1";
 const STORAGE_SESSION_KEY = "i3d_chat_session_v1";
@@ -24,11 +28,31 @@ export interface ChatArticleCard {
   excerpt: string;
 }
 
+export interface ChatProductCard {
+  id: string;
+  asin?: string | null;
+  badge: string;
+  title: string;
+  subtitle?: string;
+  image?: string | null;
+  priceDisplay?: string | null;
+  listPriceDisplay?: string | null;
+  savingsPercentage?: number | null;
+  inStock?: boolean;
+  isOutOfStock?: boolean;
+  live?: boolean;
+  fetchedAt?: string | null;
+  urlES: string;
+  urlUS: string;
+  ctaLabel: string;
+}
+
 interface ChatMessage {
   id: string;
   role: "user" | "assistant";
   content: string;
   recommendedArticles?: ChatArticleCard[];
+  recommendedProducts?: ChatProductCard[];
   suggestedOptions?: string[];
   createdAt: string;
 }
@@ -46,10 +70,112 @@ const INITIAL_QUICK_OPTIONS = [
 const DEFAULT_WELCOME =
   "¡Hola! 👋 Soy tu Asesor Técnico IA de Imprime3D.org. Pregúntame qué impresora 3D FDM o de resina comprar, cómo evitar el warping, cómo desatascar el extrusor, qué temperaturas usar para PLA/PETG/ABS/TPU o cualquier duda sobre nuestras 150 guías técnicas verificadas.";
 
+function ChatProductCardItem({
+  prod,
+  region,
+  onTrackClick,
+}: {
+  prod: ChatProductCard;
+  region: AmazonStoreRegion;
+  onTrackClick: (
+    targetUrl: string,
+    article?: { slug?: string; title?: string; category?: string }
+  ) => void;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const targetUrl = region === "ES" ? prod.urlES : prod.urlUS;
+  const storeLabel = region === "ES" ? "Amazon.es" : "Amazon.com";
+  const showLiveEsPrice =
+    region === "ES" && Boolean(prod.live) && Boolean(prod.priceDisplay) && !prod.isOutOfStock;
+  const showOutOfStock =
+    region === "ES" && Boolean(prod.live) && Boolean(prod.isOutOfStock);
+
+  return (
+    <div className="rounded-2xl bg-gradient-to-br from-[#fffdf9] to-amber-50/60 border border-amber-300/90 p-3 shadow-sm hover:border-amber-500 transition-all">
+      <div className="flex items-start gap-2.5">
+        {prod.image && !imgFailed ? (
+          <div className="w-16 h-16 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={prod.image}
+              alt={prod.title}
+              loading="lazy"
+              onError={() => setImgFailed(true)}
+              className="w-full h-full object-contain"
+            />
+          </div>
+        ) : (
+          <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/50 grid place-items-center text-lg shrink-0">
+            🖨️
+          </div>
+        )}
+        <div className="min-w-0 flex-1">
+          <span className="inline-block rounded-full bg-amber-100 border border-amber-300/70 px-2 py-0.5 text-[10px] font-extrabold text-amber-950 truncate max-w-full">
+            {prod.badge}
+          </span>
+          <h4 className="mt-1 font-extrabold text-xs sm:text-[13px] text-slate-900 line-clamp-2 leading-snug">
+            {prod.title}
+          </h4>
+
+          {showLiveEsPrice && (
+            <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <span className="text-sm font-extrabold text-slate-950">
+                {prod.priceDisplay}
+              </span>
+              {prod.listPriceDisplay && prod.listPriceDisplay !== prod.priceDisplay && (
+                <span className="text-[11px] text-slate-400 line-through">
+                  {prod.listPriceDisplay}
+                </span>
+              )}
+              {typeof prod.savingsPercentage === "number" &&
+                prod.savingsPercentage > 0 && (
+                  <span className="rounded-full bg-emerald-600 px-1.5 py-0.5 text-[10px] font-extrabold text-white">
+                    -{prod.savingsPercentage}%
+                  </span>
+                )}
+              {prod.inStock && (
+                <span className="rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                  ✓ En stock
+                </span>
+              )}
+            </div>
+          )}
+
+          {showOutOfStock && (
+            <span className="mt-1.5 inline-block rounded-md bg-amber-100 border border-amber-300 px-2 py-0.5 text-[10px] font-extrabold text-amber-900">
+              ⚠️ Temporalmente sin stock
+            </span>
+          )}
+        </div>
+      </div>
+
+      <a
+        href={targetUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener noreferrer"
+        onClick={() =>
+          onTrackClick(targetUrl, {
+            slug: prod.id,
+            title: prod.title,
+            category: "amazon_product",
+          })
+        }
+        className="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-xs py-2 px-3 transition-colors shadow-sm"
+      >
+        <span>
+          {prod.ctaLabel || `Ver en ${storeLabel}`} ({storeLabel})
+        </span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  );
+}
+
 export default function Imprime3dChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [isEnabled, setIsEnabled] = useState(true);
   const [showTeaser, setShowTeaser] = useState(true);
+  const [region, setRegion] = useState<AmazonStoreRegion>("ES");
   const [visitorId, setVisitorId] = useState("");
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [welcomeMessage, setWelcomeMessage] = useState(DEFAULT_WELCOME);
@@ -62,6 +188,8 @@ export default function Imprime3dChatWidget() {
   const pendingPromptRef = useRef<string | null>(null);
 
   useEffect(() => {
+    setRegion(detectUserAmazonRegion());
+
     try {
       let vid = localStorage.getItem(STORAGE_VISITOR_KEY);
       if (!vid) {
@@ -187,6 +315,7 @@ export default function Imprime3dChatWidget() {
             mode: "chat",
             session_id: sessionId,
             visitor_id: visitorId,
+            region,
             message: trimmed,
             history: historyPayload.slice(0, -1),
             page_url:
@@ -213,6 +342,9 @@ export default function Imprime3dChatWidget() {
           recommendedArticles: Array.isArray(data.recommended_articles)
             ? data.recommended_articles
             : [],
+          recommendedProducts: Array.isArray(data.recommended_products)
+            ? data.recommended_products
+            : [],
           suggestedOptions: Array.isArray(data.suggested_options)
             ? data.suggested_options
             : [],
@@ -234,7 +366,7 @@ export default function Imprime3dChatWidget() {
         setIsLoading(false);
       }
     },
-    [isLoading, messages, persistMessages, sessionId, visitorId]
+    [isLoading, messages, persistMessages, region, sessionId, visitorId]
   );
 
   useEffect(() => {
@@ -463,6 +595,24 @@ export default function Imprime3dChatWidget() {
                       <div className="rounded-2xl rounded-tl-sm bg-white border border-slate-200 p-3.5 text-[13.5px] text-slate-800 shadow-sm">
                         {renderFormattedContent(msg.content)}
                       </div>
+
+                      {/* Recommended Amazon Product Cards */}
+                      {msg.recommendedProducts &&
+                        msg.recommendedProducts.length > 0 && (
+                          <div className="space-y-2">
+                            <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 pl-1">
+                              🛒 Equipos y accesorios recomendados
+                            </p>
+                            {msg.recommendedProducts.map((prod) => (
+                              <ChatProductCardItem
+                                key={`${msg.id}-${prod.id}`}
+                                prod={prod}
+                                region={region}
+                                onTrackClick={trackArticleClick}
+                              />
+                            ))}
+                          </div>
+                        )}
 
                       {/* Recommended Article Cards */}
                       {msg.recommendedArticles &&
